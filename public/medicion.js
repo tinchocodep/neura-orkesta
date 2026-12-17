@@ -11,7 +11,7 @@
  * - Si el píxel no carga (bloqueador, sin conexión), la web sigue igual.
  */
 (function () {
-  var PIXEL = 'PENDIENTE';
+  var PIXEL = '1855007982289441';
   var DOMINIOS = ['neuraorkesta.com', 'www.neuraorkesta.com'];
 
   window.medir = function () {};
