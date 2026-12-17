@@ -18,6 +18,13 @@ interface Errores {
     mail?: string;
 }
 
+declare global {
+    interface Window {
+        // Definida en public/medicion.js (píxel de Meta).
+        medir?: (evento: string, datos?: Record<string, string>) => void;
+    }
+}
+
 // Cada contacto queda en la tabla web_contactos de la base de Neura.
 const ENDPOINT = `${BASE_URL}/rest/v1/rpc/registrar_contacto_web`;
 
@@ -200,6 +207,8 @@ export default function Neuralite() {
             return;
         }
         setEstado('enviado');
+        // Sólo cuando el contacto quedó guardado: es el resultado que miden los anuncios. Va sin datos de la persona.
+        window.medir?.('Lead');
     }
 
     const enviando = estado === 'enviando';
