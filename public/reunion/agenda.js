@@ -8,6 +8,8 @@
 (function () {
   const API = 'https://fuytejvnwihghxymyayw.supabase.co/functions/v1/reunion';
   const WA = 'https://wa.me/5492622567533?text=' + encodeURIComponent('Hola! Quiero coordinar una reunión para conocer Neura.');
+  // Clave pública de la verificación de persona. Vacía: no se muestra.
+  const CLAVE_VERIFICACION = '';
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const PREGUNTAS = [
@@ -15,6 +17,7 @@
     ['complica', '¿Qué te complica más hoy?', ['Saber cuánta plata hay', 'Cobrar a tiempo', 'Pagos a proveedores', 'Facturación', 'Sueldos y personal', 'Todo está en planillas']],
     ['tamano', '¿Cuántas personas trabajan?', ['1 a 5', '6 a 20', '21 a 50', 'Más de 50']],
   ];
+  let verificador = null;
   const app = document.getElementById('app');
   const $ = (id) => document.getElementById(id);
   let turnos = {}, mes = '', dia = '', inicio = '', aviso = '';
@@ -38,6 +41,15 @@
       return await r.json();
     } catch { return { ok: false, error: 'red' }; }
   }
+
+  /** Carga la verificación una sola vez. Si no carga (sin red o bloqueada), se puede volver a intentar. */
+  const cargarVerificador = () => (verificador ||= new Promise((ok, mal) => {
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.onload = () => (window.turnstile ? ok(window.turnstile) : mal());
+    s.onerror = mal;
+    document.head.append(s);
+  }).catch((e) => { verificador = null; throw e; }));
 
   function porWhatsApp(titulo) {
     pintar('<div class="carta"><h2>' + titulo + '</h2><a class="primario boton" href="' + WA + '">Escribir por WhatsApp</a></div>');
@@ -86,7 +98,21 @@
       + '<div class="elegido"><span>' + largo(dia) + ', ' + hora(inicio) + '</span><button type="button" class="texto" id="otro">Cambiar</button></div><h2>¿A nombre de quién la agendamos?</h2>'
       + campo('nombre', 'Nombre y apellido', 'text', 'name') + campo('empresa', 'Empresa', 'text', 'organization') + campo('whatsapp', 'WhatsApp', 'tel', 'tel') + campo('mail', 'Mail, para mandarte la invitación', 'email', 'email')
       + '<input class="trampa" id="sitio" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">'
+      + (CLAVE_VERIFICACION ? '<div id="verificacion"></div>' : '')
       + '<button class="primario" id="reservar">Reservar</button><p class="chico">Usamos tus datos sólo para coordinar esta reunión. <a href="/privacidad" target="_blank" rel="noopener">Privacidad</a></p></form>');
+    // El formulario se vuelve a pintar ante cada error, y con él la verificación: el permiso sirve una sola vez.
+    let captcha = '', noCarga = false;
+    if (CLAVE_VERIFICACION) {
+      const lugar = $('verificacion');
+      const sinVerificar = () => { captcha = ''; noCarga = true; if (lugar.isConnected) lugar.innerHTML = '<p class="chico">No pudimos cargar la verificación. <a href="' + WA + '">Escribinos por WhatsApp</a> y coordinamos.</p>'; };
+      cargarVerificador().then((t) => {
+        if (!lugar.isConnected) return;
+        t.render(lugar, {
+          sitekey: CLAVE_VERIFICACION, language: 'es', theme: 'light', size: 'flexible',
+          callback: (x) => { captcha = x; noCarga = false; }, 'expired-callback': () => { captcha = ''; }, 'error-callback': () => { sinVerificar(); return true; },
+        });
+      }).catch(sinVerificar);
+    }
     const leer = () => Object.keys(datos).forEach((k) => { datos[k] = $(k).value.trim(); });
     $('otro').onclick = () => { leer(); calendario(); };
     app.querySelector('form').onsubmit = async (e) => {
@@ -98,10 +124,16 @@
       if (cifras < 10 || cifras > 15) x.whatsapp = 'Escribilo con código de área.';
       if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(datos.mail)) x.mail = 'Revisá el mail: le falta algo.';
       if (Object.keys(x).length) { formulario(x); $(Object.keys(x)[0]).focus(); return; }
+      if (CLAVE_VERIFICACION && !captcha) {
+        if (noCarga) return porWhatsApp('No pudimos reservar desde acá. Escribinos y coordinamos.');
+        app.querySelector('.aviso')?.remove();
+        $('reservar').insertAdjacentHTML('beforebegin', '<p class="aviso" role="alert" style="margin:1rem 0 0">Esperá a que termine la verificación y tocá Reservar de nuevo.</p>');
+        return;
+      }
       const sitio = $('sitio').value;
       $('reservar').disabled = $('otro').disabled = true;
       $('reservar').textContent = 'Reservando…';
-      const r = await pedir({ accion: 'reservar', inicio, sitio, ...datos });
+      const r = await pedir({ accion: 'reservar', inicio, sitio, captcha, ...datos });
       if (r.ok) {
         reunion = r.reunion;
         window.medir?.('Schedule');
@@ -110,6 +142,9 @@
       } else if (r.error === 'ocupado') {
         aviso = 'Ese horario se acaba de ocupar. Elegí otro.';
         cargar();
+      } else if (r.error === 'captcha') {
+        aviso = 'No pudimos verificar que seas una persona. Probá de nuevo.';
+        formulario({});
       } else if (['limite', 'sin_calendario', 'agenda_cerrada'].includes(r.error)) porWhatsApp('No pudimos reservar desde acá. Escribinos y coordinamos.');
       else { aviso = 'No pudimos confirmar la reserva. Si te llegó la invitación al mail, ya está; si no, probá de nuevo.'; formulario({}); }
     };
