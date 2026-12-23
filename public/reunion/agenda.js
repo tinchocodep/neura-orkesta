@@ -110,7 +110,7 @@
       } else if (r.error === 'ocupado') {
         aviso = 'Ese horario se acaba de ocupar. Elegí otro.';
         cargar();
-      } else if (r.error === 'limite') porWhatsApp('No pudimos reservar desde acá. Escribinos y coordinamos.');
+      } else if (['limite', 'sin_calendario', 'agenda_cerrada'].includes(r.error)) porWhatsApp('No pudimos reservar desde acá. Escribinos y coordinamos.');
       else { aviso = 'No pudimos confirmar la reserva. Si te llegó la invitación al mail, ya está; si no, probá de nuevo.'; formulario({}); }
     };
     if (!Object.keys(errores).length) arriba();
@@ -170,6 +170,7 @@
     if (r.ok) { reunion = r.reunion; moviendo = false; listo(); arriba(); return; }
     if (r.error === 'cerrada' || r.error === 'no_existe') { moviendo = false; return nueva('Esa reunión ya no se puede cambiar.'); }
     if (r.error === 'limite') { moviendo = false; return porWhatsApp('Ya la cambiaste varias veces. Escribinos y buscamos un horario.'); }
+    if (r.error === 'sin_calendario') { moviendo = false; return porWhatsApp('No pudimos cambiarla desde acá. Escribinos y buscamos un horario.'); }
     aviso = r.error === 'ocupado' ? 'Ese horario se acaba de ocupar. Elegí otro.' : 'No pudimos cambiarla. Probá de nuevo.';
     cargar();
   }
