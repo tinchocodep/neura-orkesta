@@ -169,6 +169,7 @@
     const r = await pedir({ accion: 'mover', codigo: reunion.codigo, inicio });
     if (r.ok) { reunion = r.reunion; moviendo = false; listo(); arriba(); return; }
     if (r.error === 'cerrada' || r.error === 'no_existe') { moviendo = false; return nueva('Esa reunión ya no se puede cambiar.'); }
+    if (r.error === 'limite') { moviendo = false; return porWhatsApp('Ya la cambiaste varias veces. Escribinos y buscamos un horario.'); }
     aviso = r.error === 'ocupado' ? 'Ese horario se acaba de ocupar. Elegí otro.' : 'No pudimos cambiarla. Probá de nuevo.';
     cargar();
   }
