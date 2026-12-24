@@ -9,7 +9,7 @@
   const API = 'https://fuytejvnwihghxymyayw.supabase.co/functions/v1/reunion';
   const WA = 'https://wa.me/5492622567533?text=' + encodeURIComponent('Hola! Quiero coordinar una reunión para conocer Neura.');
   // Clave pública de la verificación de persona. Vacía: no se muestra.
-  const CLAVE_VERIFICACION = '';
+  const CLAVE_VERIFICACION = '0x4AAAAAAHAMwZAe5ssCS_Hy';
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const PREGUNTAS = [
