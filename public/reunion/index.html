@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coordinemos una reunión | Neura Orkesta</title>
+  <meta name="description" content="Elegí el día y la hora. 30 minutos por Google Meet para ver cómo trabaja tu empresa y cómo lo resolvemos.">
+  <link rel="canonical" href="https://neuraorkesta.com/reunion">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://neuraorkesta.com/reunion">
+  <meta property="og:title" content="Coordinemos una reunión">
+  <meta property="og:description" content="Elegí el día y la hora. 30 minutos por Google Meet.">
+  <meta property="og:image" content="https://neuraorkesta.com/og-image.png">
+  <meta property="og:locale" content="es_AR">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <script>
+    // El código del turno (#…) deja cambiarlo o cancelarlo: se saca de la dirección antes de que cargue el píxel de Meta.
+    window.codigoTurno = location.hash.slice(1);
+    if (window.codigoTurno) history.replaceState(null, '', location.pathname);
+  </script>
+  <script defer src="/medicion.js"></script>
+  <style>
+:root{--blue:#2B68E6;--blue-dark:#2457C9;--blue-light:#91B9FF;--night:#080F20;--mist:#F1F4F8;--ink:#112039;--soft:#566880;--line:#D6E2F3;--rojo:#B3261E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1rem/1.55 'IBM Plex Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:600;margin:0;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0}a{color:var(--blue-dark)}
+.marca{display:inline-flex;align-items:center;gap:.3rem;font:600 1.15rem Archivo,sans-serif;letter-spacing:-.02em}
+.marca img{width:32px;height:32px}.marca em{font-style:normal;color:var(--blue)}
+header{background:#fff;border-bottom:1px solid #E8EDF4;padding:.8rem 1.25rem}
+main{max-width:68rem;margin:0 auto;padding:1.75rem 1.25rem 3rem;display:grid;gap:1.5rem}
+h1{font-size:clamp(2rem,7vw,3.25rem);line-height:1.04}
+.intro>p{margin-top:.9rem;color:var(--soft);font-size:1.08rem;max-width:30rem}
+.quienes{display:flex;align-items:center;gap:.85rem;margin-top:1.4rem}
+.caras{display:flex;flex:none}.caras span{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:#fff;font:600 1.05rem Archivo,sans-serif;border:3px solid var(--mist)}
+.caras span+span{margin-left:-12px;background:var(--blue)}
+.quienes b{display:block;font-weight:600}.quienes small{font-size:.95rem;color:var(--soft);line-height:1.4;display:block}
+.carta{background:#fff;border:1px solid var(--line);border-radius:1.1rem;padding:1.25rem;box-shadow:0 24px 50px -36px rgba(17,32,57,.4)}
+.carta h2{font-size:1.4rem;line-height:1.18}
+.mes{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.mes button{border:1px solid var(--line);background:#fff;width:44px;height:44px;border-radius:.7rem;font-size:1.2rem;color:var(--ink);cursor:pointer}.mes button:disabled{opacity:.3;cursor:default}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dias i{font-style:normal;font-size:.8rem;color:var(--soft);padding:.3rem 0}
+.dias button{aspect-ratio:1;max-height:52px;width:100%;border:0;border-radius:.7rem;background:#EAF1FF;color:var(--blue-dark);font:600 1rem 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}
+.dias button:disabled{background:none;color:#A9B4C4;font-weight:400;cursor:default}
+.dias button.si{background:var(--blue);color:#fff}
+.horas{margin-top:1.25rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.horas h3{font-size:1.08rem;letter-spacing:-.01em}.horas p{color:var(--soft);font-size:.92rem;margin:.9rem 0 .45rem}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.5rem}
+.op{min-height:46px;border:1px solid var(--line);background:#fff;border-radius:.7rem;font:500 1rem 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);cursor:pointer;padding:.4rem .8rem}
+.op:hover{border-color:var(--blue)}.op.si{background:var(--blue);border-color:var(--blue);color:#fff}
+.primario{display:block;width:100%;min-height:52px;margin-top:1.25rem;border:0;border-radius:.75rem;background:var(--blue);color:#fff;font:600 1.05rem 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}
+.primario:hover{background:var(--blue-dark)}.primario:disabled{background:#E3E9F2;color:#56657C;cursor:default}
+.texto{background:none;border:0;color:var(--blue-dark);font:500 1rem 'IBM Plex Sans',system-ui,sans-serif;min-height:44px;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+label{display:block;margin-top:1rem;font-weight:500}
+input{display:block;width:100%;margin-top:.35rem;min-height:50px;border:1px solid #BECBDD;border-radius:.7rem;padding:0 .9rem;font:400 1rem 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
+input.mal{border-color:var(--rojo)}.error{color:var(--rojo);font-size:.92rem;font-weight:400;margin-top:.3rem}
+.elegido{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--mist);border-radius:.8rem;padding:.6rem .9rem;margin-bottom:1.25rem;font-weight:500}
+.chico{font-size:.9rem;color:var(--soft);margin-top:.9rem}
+.lista{display:grid;gap:.6rem;margin-top:1.2rem}.lista a{display:grid;place-items:center;min-height:50px;border-radius:.75rem;border:1px solid var(--line);text-decoration:none;font-weight:600;color:var(--ink)}.lista a.f{background:var(--blue);border-color:var(--blue);color:#fff}
+.enc{margin-top:1rem}.enc .paso{color:var(--soft);font-size:.92rem}.enc h2{margin:.3rem 0 1rem}
+.multi{display:flex;flex-wrap:wrap;gap:.55rem}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(min-width:900px){main{grid-template-columns:5fr 6fr;gap:4rem;padding-top:4.5rem}.carta{padding:1.75rem}}
+#verificacion{margin-top:1.25rem}
+.trampa{position:absolute;left:-9999px}
+.aviso{background:#FDECEA;color:#8C1D18;border-radius:.8rem;padding:.75rem .9rem;margin-bottom:1rem;font-weight:500}
+.boton{display:grid;place-items:center;text-decoration:none}
+header a{color:inherit;text-decoration:none}
+  </style>
+</head>
+<body>
+<header><a class="marca" href="/"><img src="/logo-header.png" alt="" width="32" height="32">Neura <em>Orkesta</em></a></header>
+<main>
+  <section class="intro">
+    <h1>Coordinemos una reunión</h1>
+    <p>30 minutos por Google Meet. Nos contás cómo trabaja tu empresa y te mostramos cómo lo resolvemos.</p>
+    <div class="quienes"><div class="caras" aria-hidden="true"><span>M</span><span>B</span></div><div><b>Martín y Bautista</b><small>Fundadores de Neura. Te atiende cualquiera de los dos, o los dos juntos.</small></div></div>
+  </section>
+  <section id="app" aria-live="polite"><div class="carta"><h2>Buscando horarios…</h2></div></section>
+</main>
+<noscript><p style="padding:1.25rem">Escribinos por <a href="https://wa.me/5492622567533">WhatsApp</a> y coordinamos.</p></noscript>
+<script src="/reunion/agenda.js" defer></script>
+</body>
+</html>
